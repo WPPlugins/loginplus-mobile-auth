@@ -1,0 +1,21 @@
+{
+  "name": "loginplus-mobile-auth",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "wp-scripts start",
+    "build": "wp-scripts build",
+    "postbuild": "node scripts/postbuild.js",
+    "lint:js": "wp-scripts lint-js assets/src",
+    "lint:css": "wp-scripts lint-style assets/src/**/*.css"
+  },
+  "devDependencies": {
+    "@wordpress/api-fetch": "7.36.0",
+    "@wordpress/element": "6.36.0",
+    "@wordpress/scripts": "37.3.0"
+  },
+  "engines": {
+    "node": ">=22.22.2",
+    "npm": ">=10.0.0"
+  }
+}

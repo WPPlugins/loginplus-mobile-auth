@@ -1,0 +1,217 @@
+:root {
+	--lp-font: "Vazirmatn";
+	--lp-page-bg: #f7f5ff;
+	--lp-card-bg: #fff;
+	--lp-primary: #664be4;
+	--lp-primary-hover: #5238cd;
+	--lp-primary-disabled: #c8c0f5;
+	--lp-button-text: #fff;
+	--lp-text: #18172a;
+	--lp-muted: #6f6b80;
+	--lp-placeholder: #9992aa;
+	--lp-border: #e7e5ef;
+	--lp-field-bg: #faf9fd;
+	--lp-logo-width: 100px;
+	--lp-visual-bg: #ede9ff;
+	--lp-back-text: #6f6b80;
+	--lp-split-image: none;
+	--lp-panel-start: #7965ea;
+	--lp-panel-end: #5037c9;
+	--lp-panel-text: #fff;
+	--lp-panel-muted: #e4dfff;
+	--lp-panel-accent: #bdb2ff;
+	--lp-radius: 10px;
+	color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+
+body.loginplus-standalone {
+	min-height: 100vh;
+	min-height: 100dvh;
+	background: var(--lp-page-bg);
+	color: var(--lp-text);
+	font-family: var(--lp-font), Tahoma, Arial, sans-serif;
+}
+
+body.loginplus-standalone::before {
+	position: fixed;
+	inset: 0;
+	background: radial-gradient(560px 280px at 50% -70px, color-mix(in srgb, var(--lp-primary) 10%, transparent), transparent 70%);
+	content: "";
+	pointer-events: none;
+}
+
+#loginplus-frontend-root { min-height: 100vh; min-height: 100dvh; }
+.loginplus-auth { position: relative; display: grid; min-height: 100vh; min-height: 100dvh; place-items: center; padding: 20px 16px; }
+.loginplus-auth, .loginplus-auth * { font-family: var(--lp-font), Tahoma, Arial, sans-serif; font-feature-settings: "ss01", "tnum"; }
+
+.loginplus-auth__card {
+	width: 100%;
+	max-width: 400px;
+	padding: 22px 24px 26px;
+	border: 1px solid var(--lp-border);
+	border-radius: 24px;
+	background: var(--lp-card-bg);
+	animation: loginplus-fade 350ms ease;
+}
+
+.loginplus-auth__top { display: flex; }
+.loginplus-auth__back { display: grid; width: 42px; height: 42px; padding: 0; place-items: center; border: 1px solid var(--lp-border); border-radius: 50%; background: var(--lp-card-bg); color: var(--lp-muted); cursor: pointer; transition: border-color 180ms ease, color 180ms ease, background 180ms ease; }
+.loginplus-auth__back:hover { border-color: var(--lp-primary); background: color-mix(in srgb, var(--lp-primary) 8%, var(--lp-card-bg)); color: var(--lp-primary); }
+.loginplus-auth__back:focus-visible { outline: 3px solid color-mix(in srgb, var(--lp-primary) 18%, transparent); outline-offset: 2px; }
+
+.loginplus-auth__logo { display: block; width: min(var(--lp-logo-width), 100%); height: auto; margin: 4px auto 16px; outline: 0; color: var(--lp-primary); text-decoration: none; transition: opacity 180ms ease, transform 180ms ease; }
+.loginplus-auth__logo:hover { opacity: .9; transform: translateY(-1px); }
+.loginplus-auth__logo:focus-visible { outline: 3px solid color-mix(in srgb, var(--lp-primary) 18%, transparent); outline-offset: 4px; }
+.loginplus-auth__logo img { display: block; width: 100%; height: auto; object-fit: contain; }
+.loginplus-auth__location-notice { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 18px; padding: 10px 12px; border: 1px solid #ffd2a8; border-radius: 11px; background: #fff7ed; color: #9a4b08; font-size: 12px; font-weight: 600; line-height: 1.8; text-align: right; }
+.loginplus-auth__location-notice > span { display: grid; flex: 0 0 21px; width: 21px; height: 21px; margin-top: 1px; place-items: center; border-radius: 50%; background: #f59e0b; color: #fff; font-size: 12px; font-weight: 900; }
+.loginplus-auth__location-notice p { margin: 0; }
+.loginplus-auth__head { text-align: center; }
+.loginplus-auth__head h1 { margin: 0; color: var(--lp-text); font-size: 19px; font-weight: 700; line-height: 1.6; }
+.loginplus-auth__head p { margin: 7px 0 0; color: var(--lp-muted); font-size: 13.5px; line-height: 1.9; }
+.loginplus-auth__label { display: block; margin: 20px 2px 8px; color: var(--lp-muted); font-size: 13px; font-weight: 500; }
+
+.loginplus-auth__phone { direction: ltr; display: flex; align-items: center; height: 54px; padding: 0 14px; border: 1px solid var(--lp-border); border-radius: 14px; background: var(--lp-field-bg); transition: border-color 180ms ease, box-shadow 180ms ease; }
+.loginplus-auth__phone:focus-within { border-color: var(--lp-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-primary) 13%, transparent); }
+.loginplus-auth__phone input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--lp-text); font-size: 19px; font-weight: 800; letter-spacing: 0.7px; text-align: center; }
+.loginplus-auth__phone input::placeholder { color: var(--lp-placeholder); font-weight: 400; letter-spacing: 1px; }
+.loginplus-auth__phone input:-webkit-autofill,
+.loginplus-auth__phone input:-webkit-autofill:hover,
+.loginplus-auth__phone input:-webkit-autofill:focus {
+	-webkit-box-shadow: 0 0 0 1000px var(--lp-field-bg) inset;
+	-webkit-text-fill-color: var(--lp-text);
+	caret-color: var(--lp-text);
+	font-feature-settings: "ss01", "tnum";
+}
+
+.loginplus-auth__submit { width: 100%; height: 52px; margin-top: 18px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--lp-primary); color: var(--lp-button-text); font-size: 15.5px; font-weight: 600; cursor: pointer; transition: background 180ms ease, transform 80ms ease; }
+.loginplus-auth__submit:hover { background: var(--lp-primary-hover); }
+.loginplus-auth__submit:active { transform: scale(0.985); }
+.loginplus-auth__submit:focus-visible { outline: 3px solid color-mix(in srgb, var(--lp-primary) 22%, transparent); outline-offset: 3px; }
+.loginplus-auth__submit:disabled { background: var(--lp-primary-disabled); cursor: not-allowed; transform: none; }
+.loginplus-auth__terms { margin: 15px 0 0; color: var(--lp-placeholder); font-size: 12px; line-height: 1.9; text-align: center; }
+.loginplus-auth__terms a { color: var(--lp-primary); font-weight: 500; text-decoration: none; }
+.loginplus-auth__terms a:hover { text-decoration: underline; }
+.loginplus-auth__head bdi { color: var(--lp-text); font-weight: 600; }
+.loginplus-auth__number { display: inline-block; margin: 0 6px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+.loginplus-auth__change-number { margin-top: 7px; padding: 3px 8px; border: 0; border-radius: 7px; background: transparent; color: var(--lp-primary); font-size: 12px; font-weight: 600; cursor: pointer; }
+.loginplus-auth__change-number:hover { background: color-mix(in srgb, var(--lp-primary) 8%, var(--lp-card-bg)); }
+.loginplus-auth__change-number:focus-visible { outline: 2px solid var(--lp-primary); outline-offset: 2px; }
+.loginplus-auth__otp { display: flex; justify-content: center; gap: 9px; margin-top: 24px; }
+.loginplus-auth__otp input { width: 52px; height: 58px; padding: 0; border: 1px solid var(--lp-border); border-radius: 13px; outline: 0; background: var(--lp-field-bg); color: var(--lp-text); font-size: 21px; font-weight: 700; text-align: center; transition: border-color 180ms ease, box-shadow 180ms ease; }
+.loginplus-auth__otp input:focus { border-color: var(--lp-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-primary) 13%, transparent); }
+.loginplus-auth__countdown { margin: 14px 0 0; color: var(--lp-muted); font-size: 12px; font-weight: 500; text-align: center; }
+.loginplus-auth__countdown bdi { display: inline-block; margin-right: 4px; color: var(--lp-primary); font-weight: 700; }
+.loginplus-auth__resend { display: block; margin: 14px auto 0; padding: 5px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--lp-primary); font-size: 13px; font-weight: 600; cursor: pointer; }
+.loginplus-auth__resend:hover { background: color-mix(in srgb, var(--lp-primary) 8%, var(--lp-card-bg)); }
+.loginplus-auth__resend:focus-visible { outline: 2px solid var(--lp-primary); outline-offset: 2px; }
+.loginplus-auth__resend:disabled { opacity: 0.55; cursor: not-allowed; }
+.loginplus-auth__methods { display: grid; gap: 10px; margin-top: 24px; }
+.loginplus-auth__methods button { min-height: 50px; padding: 10px 14px; border: 1px solid var(--lp-primary); border-radius: 13px; background: var(--lp-card-bg); color: var(--lp-primary); font-size: 14px; font-weight: 700; cursor: pointer; transition: background 160ms ease, color 160ms ease; }
+.loginplus-auth__methods button:first-child,
+.loginplus-auth__methods button:hover { background: var(--lp-primary); color: var(--lp-button-text); }
+#loginplus-password { direction: ltr; font-size: 15px; font-weight: 600; text-align: right; }
+#loginplus-password::placeholder { direction: rtl; text-align: right; }
+.loginplus-auth__password-field { position: relative; }
+.loginplus-auth__phone.loginplus-auth__password-field { display: flex; padding: 0 14px 0 74px; }
+.loginplus-auth__phone.loginplus-auth__password-field input { padding: 0; }
+.loginplus-auth__register-field .loginplus-auth__password-field { display: block; }
+.loginplus-auth__register-field .loginplus-auth__password-field input { padding-left: 68px; }
+.loginplus-auth__password-field > button { position: absolute; z-index: 2; top: 50%; left: 8px; min-width: 50px; padding: 6px 8px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--lp-primary) 8%, var(--lp-card-bg)); color: var(--lp-primary); font-family: var(--lp-font); font-size: 11px; font-weight: 700; line-height: 1.4; cursor: pointer; transform: translateY(-50%); }
+.loginplus-auth__password-field > button:hover { background: color-mix(in srgb, var(--lp-primary) 14%, var(--lp-card-bg)); }
+.loginplus-auth__password-field > button:focus-visible { outline: 2px solid var(--lp-primary); outline-offset: 1px; }
+.loginplus-auth__registration { display: grid; gap: 11px; margin-top: 20px; }
+.loginplus-auth__register-field { display: grid; gap: 6px; color: var(--lp-muted); font-size: 12px; font-weight: 600; }
+.loginplus-auth__register-field input { width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid var(--lp-border); border-radius: 12px; outline: 0; background: var(--lp-field-bg); color: var(--lp-text); font-size: 14px; }
+.loginplus-auth__register-field input:focus { border-color: var(--lp-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-primary) 13%, transparent); }
+
+.loginplus-auth.is-theme-2 { display: flex; height: 100vh; height: 100dvh; min-height: 0; align-items: stretch; justify-content: flex-start; overflow: hidden; padding: 0; background: var(--lp-page-bg); }
+.loginplus-auth.is-theme-2 .loginplus-auth__card { position: relative; z-index: 1; display: flex; flex: 0 0 min(44%, 520px); width: min(44%, 520px); min-width: 410px; max-width: none; height: 100vh; height: 100dvh; min-height: 0; overflow-x: hidden; overflow-y: auto; flex-direction: column; justify-content: flex-start; padding: 28px 38px 24px; border-width: 0 0 0 1px; border-radius: 0; box-shadow: none; overscroll-behavior: contain; }
+.loginplus-auth.is-theme-2 .loginplus-auth__card > * { width: 100%; max-width: 380px; margin-right: auto; margin-left: auto; }
+.loginplus-auth.is-theme-2 .loginplus-auth__top { flex: 0 0 auto; }
+.loginplus-auth.is-theme-2 .loginplus-auth__back { display: inline-flex; width: auto; height: auto; padding: 2px 0; justify-content: flex-start; gap: 5px; border: 0; border-radius: 0; background: transparent; color: var(--lp-back-text); font-size: 12px; font-weight: 500; }
+.loginplus-auth.is-theme-2 .loginplus-auth__back:hover { border: 0; background: transparent; color: var(--lp-primary); }
+.loginplus-auth.is-theme-2 .loginplus-auth__card > .loginplus-auth__logo { flex: 0 0 auto; width: min(var(--lp-logo-width), 100%); margin-top: 36px; margin-bottom: 18px; }
+.loginplus-auth.is-theme-2 .loginplus-auth__location-notice { margin-top: auto; margin-bottom: 0; }
+.loginplus-auth.is-theme-2 .loginplus-auth__terms { margin-top: 0; padding-top: 14px; }
+.loginplus-auth.is-theme-2 .loginplus-auth__visual { position: fixed; z-index: 0; top: 0; bottom: 0; left: 0; width: max(56%, calc(100% - 520px)); overflow: hidden; background-color: var(--lp-visual-bg); background-image: linear-gradient(color-mix(in srgb, var(--lp-visual-bg) 12%, transparent), color-mix(in srgb, var(--lp-visual-bg) 12%, transparent)), var(--lp-split-image); background-position: center; background-repeat: no-repeat; background-size: cover; }
+
+.loginplus-auth.is-theme-3 { display: flex; width: 100%; min-height: 100vh; min-height: 100dvh; align-items: center; justify-content: center; gap: 16px; padding: clamp(16px, 4vw, 48px); background: linear-gradient(165deg, var(--lp-page-bg), color-mix(in srgb, var(--lp-page-bg) 78%, var(--lp-primary))); }
+.loginplus-auth.is-theme-3 .loginplus-auth__card { order: 2; display: flex; flex: 0 1 500px; width: min(44%, 500px); max-width: 500px; min-height: 560px; flex-direction: column; padding: 22px 28px 20px; border: 0; border-radius: 20px; background: var(--lp-card-bg); box-shadow: 0 26px 60px -30px rgba(24, 23, 42, .28); }
+.loginplus-auth.is-theme-3 .loginplus-auth__top { flex: 0 0 auto; }
+.loginplus-auth.is-theme-3 .loginplus-auth__back { display: inline-flex; width: auto; height: auto; padding: 4px 2px; justify-content: flex-start; gap: 7px; border: 0; border-radius: 0; background: transparent; color: var(--lp-back-text); font-size: 13px; font-weight: 500; }
+.loginplus-auth.is-theme-3 .loginplus-auth__back:hover { border: 0; background: transparent; color: var(--lp-primary); }
+.loginplus-auth.is-theme-3 .loginplus-auth__logo { margin-top: 20px; }
+.loginplus-auth.is-theme-3 .loginplus-auth__head,
+.loginplus-auth.is-theme-3 .loginplus-auth__label,
+.loginplus-auth.is-theme-3 .loginplus-auth__register-field { text-align: center; }
+.loginplus-auth.is-theme-3 .loginplus-auth__head h1 { font-size: 23px; font-weight: 800; }
+.loginplus-auth.is-theme-3 .loginplus-auth__terms { margin-top: auto; padding-top: 26px; }
+.loginplus-auth.is-theme-1 .loginplus-auth__terms + .loginplus-auth__location-notice,
+.loginplus-auth.is-theme-3 .loginplus-auth__terms + .loginplus-auth__location-notice { margin: 12px 0 0; }
+.loginplus-auth__options-visual { position: relative; order: 1; display: flex; flex: 1 1 640px; max-width: 664px; min-width: 0; min-height: 560px; overflow: hidden; flex-direction: column; padding: 24px 28px; border-radius: 20px; background-color: var(--lp-panel-end); background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px), radial-gradient(95% 85% at 6% 112%, rgba(12,7,48,.38), transparent 56%), linear-gradient(160deg, var(--lp-panel-start), var(--lp-panel-end)); background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%; color: var(--lp-panel-text); }
+.loginplus-auth__visual-badge { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.12); font-size: 12px; font-weight: 500; }
+.loginplus-auth__visual-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--lp-panel-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-panel-accent) 20%, transparent); }
+.loginplus-auth__options-visual h2 { margin: 26px 0 0; color: var(--lp-panel-text); font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; line-height: 1.65; }
+.loginplus-auth__options-visual > p { max-width: 46ch; margin: 10px 0 0; color: var(--lp-panel-muted); font-size: 13px; line-height: 1.9; }
+.loginplus-auth__orbit { position: relative; display: flex; width: min(360px, 92%); height: 240px; flex: 1; align-items: center; justify-content: center; margin: 12px auto; }
+.loginplus-auth__orbit > span { position: absolute; width: 100%; height: 58%; top: 21%; left: 0; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; }
+.loginplus-auth__orbit > .is-two { transform: rotate(-16deg); }
+.loginplus-auth__orbit > .is-three { width: 82%; height: 46%; top: 27%; left: 9%; border-color: rgba(255,255,255,.15); transform: rotate(17deg); }
+.loginplus-auth__orbit > div { position: relative; display: grid; width: 92px; height: 92px; place-items: center; border: 1px solid rgba(255,255,255,.24); border-radius: 26px; background: rgba(255,255,255,.12); box-shadow: 0 10px 26px rgba(5,5,30,.18), inset 0 1px 0 rgba(255,255,255,.18); }
+.loginplus-auth__orbit svg { width: 38px; height: 38px; }
+.loginplus-auth__visual-footer { margin-top: 8px; color: var(--lp-panel-muted); font-size: 12px; }
+
+.loginplus-auth__toast { position: fixed; z-index: 99999; right: 50%; bottom: max(24px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(420px, calc(100vw - 32px)); padding: 11px 14px; border: 1px solid transparent; border-radius: 12px; background: #242135; color: #fff; box-shadow: 0 14px 38px rgba(24, 23, 42, .2); font-size: 13px; font-weight: 600; line-height: 1.7; text-align: right; transform: translateX(50%); animation: loginplus-toast-in 180ms ease-out both; }
+.loginplus-auth__toast.is-success { border-color: #9de2b5; background: #16803c; }
+.loginplus-auth__toast.is-error { border-color: #ffc9c5; background: #b42318; }
+.loginplus-auth__toast.is-loading { border-color: color-mix(in srgb, var(--lp-primary) 55%, #fff); background: var(--lp-primary); }
+.loginplus-auth__toast-mark { display: grid; flex: 0 0 22px; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 13px; font-weight: 900; }
+
+@keyframes loginplus-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes loginplus-toast-in { from { opacity: 0; transform: translate(50%, 10px); } to { opacity: 1; transform: translate(50%, 0); } }
+@media (max-width: 360px) { .loginplus-auth__card { padding: 20px 18px 22px; } .loginplus-auth__otp { gap: 6px; } .loginplus-auth__otp input { width: 44px; height: 54px; } }
+@media (max-width: 1023px) {
+	.loginplus-auth.is-theme-2 { flex-direction: column; }
+	.loginplus-auth.is-theme-2 .loginplus-auth__visual { display: none; }
+	.loginplus-auth.is-theme-2 .loginplus-auth__card { flex: 1 0 auto; width: 100%; min-width: 0; min-height: 0; padding: 22px 24px 28px; border-width: 0; }
+	.loginplus-auth.is-theme-3 { flex-direction: column; align-items: stretch; padding: 14px; }
+	.loginplus-auth.is-theme-3 .loginplus-auth__card { order: 1; width: 100%; max-width: none; min-height: 0; flex: none; padding: 20px; }
+	.loginplus-auth__options-visual { order: 2; width: 100%; max-width: none; min-height: 250px; flex: none; padding: 20px; }
+	.loginplus-auth__options-visual h2 { margin-top: 16px; font-size: 19px; }
+	.loginplus-auth__options-visual > p { margin-top: 6px; font-size: 11.5px; }
+	.loginplus-auth__orbit { width: 190px; height: 100px; flex: none; margin: 8px auto 2px; }
+	.loginplus-auth__orbit > div { width: 54px; height: 54px; border-radius: 17px; }
+	.loginplus-auth__orbit svg { width: 24px; height: 24px; }
+	.loginplus-auth__visual-footer { display: none; }
+}
+@media (max-width: 480px) {
+	.loginplus-auth.is-theme-2 .loginplus-auth__card { padding: 20px 18px 24px; }
+}
+
+/* A single shared corner value keeps every theme visually consistent. */
+.loginplus-auth__card,
+.loginplus-auth__back,
+.loginplus-auth__location-notice,
+.loginplus-auth__phone,
+.loginplus-auth__submit,
+.loginplus-auth__change-number,
+.loginplus-auth__otp input,
+.loginplus-auth__resend,
+.loginplus-auth__methods button,
+.loginplus-auth__password-field > button,
+.loginplus-auth__register-field input,
+.loginplus-auth__toast,
+.loginplus-auth__visual,
+.loginplus-auth.is-theme-2 .loginplus-auth__card,
+.loginplus-auth.is-theme-3 .loginplus-auth__card,
+.loginplus-auth__options-visual,
+.loginplus-auth__visual-badge,
+.loginplus-auth__orbit > div { border-radius: var(--lp-radius); }
+.loginplus-auth.is-theme-2 .loginplus-auth__visual { border-radius: 0; }
+.loginplus-auth.is-theme-2 .loginplus-auth__card { border-radius: 0; }
+
+@media (prefers-reduced-motion: reduce) { .loginplus-auth__card, .loginplus-auth__toast { animation: none; } .loginplus-auth * { transition: none !important; } }
